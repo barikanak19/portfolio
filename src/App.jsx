@@ -1,6 +1,56 @@
 import { useEffect, useRef, useState } from "react";
 import { DATA } from "./data.js";
 
+const SKILL_LOGOS = {
+  "JavaScript": "https://cdn.simpleicons.org/javascript/F7DF1E",
+  "Python": "https://cdn.simpleicons.org/python/3776AB",
+  "Java": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg",
+  "C": "https://cdn.simpleicons.org/c/A8B9CC",
+  "C#": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/csharp/csharp-original.svg",
+  "C++": "https://cdn.simpleicons.org/cplusplus/00599C",
+  "HTML5": "https://cdn.simpleicons.org/html5/E34F26",
+  "CSS3": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg",
+  "TypeScript": "https://cdn.simpleicons.org/typescript/3178C6",
+  "React": "https://cdn.simpleicons.org/react/61DAFB",
+  "Angular": "https://cdn.simpleicons.org/angular/DD0031",
+  "Next.js": "https://cdn.simpleicons.org/nextdotjs/FFFFFF",
+  "Node.js": "https://cdn.simpleicons.org/nodedotjs/339933",
+  "Express.js": "https://cdn.simpleicons.org/express/FFFFFF",
+  "MySQL": "https://cdn.simpleicons.org/mysql/4479A1",
+  "MongoDB": "https://cdn.simpleicons.org/mongodb/47A248",
+  "Tableau": "https://api.iconify.design/logos/tableau-icon.svg",
+  "Jupyter Notebook": "https://cdn.simpleicons.org/jupyter/F37626",
+  "Excel": "https://api.iconify.design/file-icons/microsoft-excel.svg?color=%23217346",
+  "Google Sheets": "https://cdn.simpleicons.org/googlesheets/34A853",
+  "REST APIs": "https://api.iconify.design/carbon/api.svg?color=%23d4d4d8",
+  "React Native": "https://cdn.simpleicons.org/react/61DAFB",
+  "Flutter": "https://cdn.simpleicons.org/flutter/02569B",
+  "Dart": "https://cdn.simpleicons.org/dart/0175C2",
+  "Git": "https://cdn.simpleicons.org/git/F05032",
+  "GitHub": "https://cdn.simpleicons.org/github/FFFFFF",
+  "VS Code": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vscode/vscode-original.svg",
+  "Cursor": "https://cdn.simpleicons.org/cursor/FFFFFF",
+  "Postman": "https://cdn.simpleicons.org/postman/FF6C37",
+  "Vercel": "https://cdn.simpleicons.org/vercel/FFFFFF",
+  "Render": "https://cdn.simpleicons.org/render/46E3B7",
+  "Railway": "https://cdn.simpleicons.org/railway/FFFFFF",
+  "Claude": "https://cdn.simpleicons.org/claude/D97757",
+  "Gemini": "https://cdn.simpleicons.org/googlegemini/8E75B2",
+  "ChatGPT": "https://api.iconify.design/thesvg-color/openai-chatgpt.svg",
+  "Perplexity": "https://cdn.simpleicons.org/perplexity/20B8CD",
+  "Lovable": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/lovable/lovable-original.svg",
+  "DeepSeek": "https://cdn.simpleicons.org/deepseek/4D6BFE",
+  "Copilot": "https://cdn.simpleicons.org/githubcopilot/FFFFFF",
+  "Kiro": "https://api.iconify.design/logos/kiro.svg",
+  "Devin": "https://api.iconify.design/logos/devin.svg",
+  "Manus": "https://api.iconify.design/thesvg-color/manus-dark.svg",
+};
+
+const PROFILE_LOGOS = {
+  "GitHub": SKILL_LOGOS.GitHub,
+  "LinkedIn": "https://api.iconify.design/logos/linkedin-icon.svg",
+};
+
 function Reveal({ as: Tag = "div", className = "", children }) {
   const ref = useRef(null);
   const [on, setOn] = useState(false);
@@ -101,13 +151,58 @@ function ProfileLinks() {
         <div className="profile-grid">
           {DATA.profileHighlights.map((item) => (
             <a className="profile-card" key={item.label} href={item.url} target="_blank" rel="noopener noreferrer">
-              <span>{item.label}</span>
+              <span><ProfileIcon name={item.label} />{item.label}</span>
               <strong>{item.value}</strong>
             </a>
           ))}
         </div>
       </Reveal>
     </Section>
+  );
+}
+
+function ProfileIcon({ name }) {
+  const [logoFailed, setLogoFailed] = useState(false);
+  const logo = PROFILE_LOGOS[name];
+
+  return logo && !logoFailed ? (
+    <img
+      className="profile-card-icon"
+      src={logo}
+      alt={`${name} logo`}
+      width="18"
+      height="18"
+      loading="lazy"
+      decoding="async"
+      onError={() => setLogoFailed(true)}
+    />
+  ) : (
+    <span className="profile-icon-fallback" aria-hidden="true">{name.slice(0, 1)}</span>
+  );
+}
+
+function SkillChip({ name }) {
+  const [logoFailed, setLogoFailed] = useState(false);
+  const logo = SKILL_LOGOS[name];
+
+  return (
+    <span className="chip">
+      {logo && !logoFailed ? (
+        <img
+          className={`chip-icon${name === "Devin" ? " chip-icon-invert" : ""}`}
+          src={logo}
+          alt={`${name} logo`}
+          width="18"
+          height="18"
+          loading="lazy"
+          decoding="async"
+          onError={() => setLogoFailed(true)}
+        />
+      ) : (
+        <span className="chip-icon-fallback" aria-hidden="true" />
+      )}
+      <span>{name}</span>
+    </span>
   );
 }
 
@@ -118,7 +213,7 @@ function Skills() {
         {DATA.skills.map(([group, list]) => (
           <div key={group}>
             <h3>{group}</h3>
-            <div className="chips">{list.map((s) => <span className="chip" key={s}>{s}</span>)}</div>
+            <div className="chips">{list.map((name) => <SkillChip key={name} name={name} />)}</div>
           </div>
         ))}
       </Reveal>
