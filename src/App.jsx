@@ -64,23 +64,12 @@ function Reveal({ as: Tag = "div", className = "", children }) {
   return <Tag ref={ref} className={`reveal${on ? " in" : ""} ${className}`.trim()}>{children}</Tag>;
 }
 
-function Letters({ text, offset = 0 }) {
-  return (
-    <span className="row" aria-hidden="true">
-      {text.split("").map((c, i) => (
-        <span className="ch" key={i} style={{ "--i": i + offset }}>{c}</span>
-      ))}
-    </span>
-  );
-}
-
 function Nav() {
   const [open, setOpen] = useState(false);
   const items = [["skills", "Skills"], ["experience", "Experience"], ["projects", "Projects"], ["contact", "Contact"]];
   return (
     <header className="nav">
       <div className="wrap">
-        <a href="#top" className="logo">Kanak Bari</a>
         <button className="burger" aria-label="Toggle menu" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? "✕" : "☰"}</button>
         <nav aria-label="Primary">
           <ul className={open ? "open" : ""}>
@@ -99,14 +88,22 @@ function Hero() {
   return (
     <section className="hero" id="top">
       <div className="wrap">
-        <h1 aria-label="Kanak Bari">
-          <Letters text="Kanak" />
-          <Letters text="Bari" offset={5} />
-        </h1>
+        <a href="#top" className="logo hero-brand" aria-label="Kanak Bari home">
+          <img className="logo-avatar" src="/favicon.jpeg" alt="" width="64" height="64" />
+          <span className="logo-copy">
+            <h1 className="logo-name">KANAK BARI</h1>
+            <span className="logo-handle">@barikanak19</span>
+          </span>
+        </a>
         <p className="role">Full-Stack Developer, MERN-Stack</p>
         <p className="lead">I like building things, figuring out how they work, and making them work better. I turn ideas into real, usable applications, solve problems along the way, and keep exploring new technologies. I'm currently studying IT and building full-stack projects with authentication, admin tools and reporting.</p>
         <div className="cta">
-          <a className="btn" href={DATA.resume} download="Kanak_Bari_Resume.pdf">Download Resume</a>
+          <a className="btn" href={DATA.resume} target="_blank" rel="noopener noreferrer">
+            <svg className="btn-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+              <path d="M12 3v12m0 0 4-4m-4 4-4-4M5 17v4h14v-4" />
+            </svg>
+            Download CV
+          </a>
           <a className="btn" href="#projects">See my projects</a>
           <a className="btn" href="#contact">Get in touch</a>
         </div>

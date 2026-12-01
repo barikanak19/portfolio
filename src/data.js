@@ -2,7 +2,7 @@
 export const DATA = {
   email: "barikanak19@gmail.com",
   phone: "+91 7249415485",
-  resume: "/DEVELOPER_KANAK_BARI.pdf",
+  resume: "https://drive.google.com/file/d/11WWBPxWrMO6OQWhx9jHTIrURb1Oszkv4/view?usp=sharing",
   links: {
     linkedin: "https://www.linkedin.com/in/barikanak19/",
     github: "https://github.com/barikanak19/",
